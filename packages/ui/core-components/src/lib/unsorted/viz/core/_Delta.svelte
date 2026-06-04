@@ -103,7 +103,10 @@
 				}
 			} else if (value !== undefined) {
 				if (isNaN(value)) {
-					throw Error('value must be a number (value=' + value + ')');
+					// A non-numeric / NaN value is a missing value (e.g. an empty or
+					// divide-by-zero aggregate), not an error — render the blank
+					// placeholder instead of throwing.
+					selected_value = null;
 				} else {
 					selected_value = value;
 					selected_format = fmt
@@ -116,11 +119,13 @@
 				);
 			}
 			valueStatus =
-				selected_value > neutralMax
-					? 'positive'
-					: selected_value < neutralMin
-						? 'negative'
-						: 'neutral';
+				selected_value === null
+					? 'neutral'
+					: selected_value > neutralMax
+						? 'positive'
+						: selected_value < neutralMin
+							? 'negative'
+							: 'neutral';
 		} catch (e) {
 			error = e.message;
 			const setTextRed = '\x1b[31m%s\x1b[0m';
@@ -150,7 +155,7 @@
 						</span>
 					{/if}
 				{/if}
-				{#if showSymbol}
+				{#if showSymbol && selected_value !== null}
 					<span class="font-[system-ui]"
 						>{@html valueStatus === 'positive'
 							? '&#9650;'
@@ -160,7 +165,7 @@
 					>
 				{/if}
 			{:else}
-				{#if showSymbol}
+				{#if showSymbol && selected_value !== null}
 					<span class="font-[system-ui]"
 						>{@html valueStatus === 'positive'
 							? '&#9650;'
