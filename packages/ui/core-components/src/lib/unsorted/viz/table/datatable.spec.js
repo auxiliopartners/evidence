@@ -64,4 +64,15 @@ describe('weightedMean', () => {
 		);
 		expect(result).toBe(null);
 	});
+	it('should return null when the total weight is 0', () => {
+		const result = weightedMean(
+			[
+				{ value: 1, weight: 0 },
+				{ value: 2, weight: 0 }
+			],
+			'value',
+			'weight'
+		);
+		expect(result).toBe(null);
+	});
 });

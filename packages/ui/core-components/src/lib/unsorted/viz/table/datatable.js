@@ -26,7 +26,7 @@ export function safeExtractColumn(column, columnSummary) {
  * @param {object[]} data
  * @param {string} valueCol
  * @param {string} weightCol
- * @returns {number | null} Null when weightCol is missing, or data is empty
+ * @returns {number | null} Null when weightCol is missing, data is empty, or total weight is 0
  */
 export function weightedMean(data, valueCol, weightCol) {
 	if (!weightCol) return null;
@@ -41,7 +41,9 @@ export function weightedMean(data, valueCol, weightCol) {
 		totalWeight += weight;
 	});
 
-	return totalWeight > 0 ? totalWeightedValue / totalWeight : 0;
+	// Null (not 0) when there is no weight to divide by: a zero-weight group has no
+	// meaningful weighted mean, and 0 would render as a real (and colorable) value.
+	return totalWeight > 0 ? totalWeightedValue / totalWeight : null;
 }
 
 export function median(data, column) {
