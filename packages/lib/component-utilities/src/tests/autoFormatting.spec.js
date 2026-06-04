@@ -226,9 +226,9 @@ describe('autoFormat', () => {
 		expect(fallbackFormat(-1234.56)).toBe('-1,234.56');
 	});
 
-	it('should handle fallbackFormat for undefined or null values is -', () => {
-		expect(fallbackFormat(null)).toBe('-');
-		expect(fallbackFormat(undefined)).toBe('-');
+	it('should handle fallbackFormat for undefined or null values with an en-dash placeholder', () => {
+		expect(fallbackFormat(null)).toBe('–');
+		expect(fallbackFormat(undefined)).toBe('–');
 	});
 
 	it('should handle fallbackFormat for string values is always the original string', () => {

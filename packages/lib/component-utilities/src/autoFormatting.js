@@ -239,7 +239,8 @@ export const fallbackFormat = (typedValue) => {
 	} else if (typedValue !== undefined && typedValue !== null) {
 		return typedValue?.toString();
 	} else {
-		return '-';
+		// En-dash placeholder for a missing value (see formatting.js / PR notes).
+		return '–';
 	}
 };
 

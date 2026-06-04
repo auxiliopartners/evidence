@@ -85,7 +85,7 @@ export function aggregateColumn(data, columnName, aggType, columnType, weightCol
 		columnType !== 'number' &&
 		['sum', 'min', 'max', 'mean', 'weightedMean', 'median', undefined].includes(aggType)
 	) {
-		return '-'; // Return dash if attempting numeric aggregation on a non-numeric column
+		return '–'; // Return en-dash placeholder when numerically aggregating a non-numeric column
 	}
 	const columnValues = data.map((row) => row[columnName]).filter((val) => val !== undefined);
 
@@ -99,7 +99,7 @@ export function aggregateColumn(data, columnName, aggType, columnType, weightCol
 		case 'mean':
 			return columnValues.length
 				? columnValues.reduce((sum, val) => sum + Number(val), 0) / columnValues.length
-				: '-';
+				: '–';
 		case 'count':
 			return data.length;
 		case 'countDistinct':

@@ -165,7 +165,11 @@ function applyFormatting(
 	formattingContext = VALUE_FORMATTING_CONTEXT
 ) {
 	if (value === undefined || value === null) {
-		return '-';
+		// En-dash, not a hyphen-minus: a hyphen joins words/breaks lines, whereas a
+		// dash is the correct glyph for an absent value (Butterick, Practical
+		// Typography; Bringhurst, The Elements of Typographic Style). See PR notes
+		// for making this configurable.
+		return '–';
 	}
 
 	let result = undefined;
