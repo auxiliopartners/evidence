@@ -12,7 +12,7 @@
   "license": "MIT",
   "devDependencies": {
     "typescript": "^5.3.3",
-    "vitest": "^2.1.9"
+    "vitest": "^3.2.6"
   },
   "dependencies": {
     "@evidence-dev/db-commons": "^1.0.5"
