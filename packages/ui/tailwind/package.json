@@ -40,7 +40,7 @@
 	"devDependencies": {
 		"@types/chroma-js": "^2.4.4",
 		"@types/lodash": "^4.17.9",
-		"postcss": "^8.4.47",
+		"postcss": "^8.5.18",
 		"ts-essentials": "^10.0.2",
 		"typescript": "^5.5.4",
 		"vitest": "^2.1.9"
